@@ -45,7 +45,7 @@ ChatGPT・Claude・MUSEが、同じ事業前提・実績・作業履歴を参照
 
 ## 週次レポート自動生成（GitHub Actions）
 - 毎週日曜07:00 JSTに `.github/workflows/weekly-report.yml` が自動実行され、`scripts/weekly_report.py` がBOOTH（CSV）・note（RSS）・手入力指標をまとめて `reports/latest.md`（と日付付きファイル、`data/history/weekly.csv`）を生成し、Issueで通知する。Xは `config/tane.json` で無効（`enabled: false`）のまま。
-- BOOTH売上CSVの置き場所：BOOTH管理画面の売上管理CSVを `data/inbox/booth/` にアップロードする（期間が重なっても重複行は自動で除かれる）。**このリポジトリは公開リポジトリのため、アップロード前にCSVの列を確認し、購入者の個人情報が含まれる場合はその列を削除してから置くこと。** CSVがない週は警告付きでレポートが生成される。
+- BOOTH売上CSVの置き場所：BOOTH管理画面の売上管理CSVを `data/inbox/booth/` にアップロードする（期間が重なっても重複行は自動で除かれる）。アップロード前にCSVの列を確認し、購入者の個人情報が含まれる場合はその列を削除してから置くこと。 CSVがない週は警告付きでレポートが生成される。
 - 手入力指標：note PV・フォロワー数などは `data/manual/metrics.csv` に `date,channel,metric,value` 形式で追記する（月1回目安）。
 - 手動実行：GitHubのリポジトリ画面で Actions →「Weekly report」→「Run workflow」。
 - 事業情報の要約は `context/business.md`（週次レポートのAI考察用）。正本は `state/business-state.md`。
