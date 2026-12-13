@@ -1,0 +1,17 @@
+{
+  "booth": {
+    "enabled": true,
+    "inbox": "data/inbox/booth",
+    "date_columns": ["支払い日時", "注文日時", "購入日時", "日時"],
+    "amount_columns": ["商品合計", "受取金額", "金額", "価格"],
+    "item_columns": ["商品名", "商品"]
+  },
+  "note": {
+    "enabled": true,
+    "urlname": "tane63"
+  },
+  "x": {
+    "enabled": false,
+    "user_id": ""
+  }
+}

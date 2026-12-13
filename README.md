@@ -42,3 +42,10 @@ ChatGPT・Claude・MUSEが、同じ事業前提・実績・作業履歴を参照
 1. BOOTH既存商品の30日集客検証。計測できる範囲の実測を集め、流入→無料Lite→有料ページ→購入のどこで止まるか確認する。
 2. ビザスクのプロフィール完成と案件獲得準備。プロフィール・応募・受注の状態は確認できた事実だけ記録する。
 3. note/Xは既存方針の範囲で運用し、投稿・閲覧等の実測を残す。新施策を増やしすぎない。
+
+## 週次レポート自動生成（GitHub Actions）
+- 毎週日曜07:00 JSTに `.github/workflows/weekly-report.yml` が自動実行され、`scripts/weekly_report.py` がBOOTH（CSV）・note（RSS）・手入力指標をまとめて `reports/latest.md`（と日付付きファイル、`data/history/weekly.csv`）を生成し、Issueで通知する。Xは `config/tane.json` で無効（`enabled: false`）のまま。
+- BOOTH売上CSVの置き場所：BOOTH管理画面の売上管理CSVを `data/inbox/booth/` にアップロードする（期間が重なっても重複行は自動で除かれる）。**このリポジトリは公開リポジトリのため、アップロード前にCSVの列を確認し、購入者の個人情報が含まれる場合はその列を削除してから置くこと。** CSVがない週は警告付きでレポートが生成される。
+- 手入力指標：note PV・フォロワー数などは `data/manual/metrics.csv` に `date,channel,metric,value` 形式で追記する（月1回目安）。
+- 手動実行：GitHubのリポジトリ画面で Actions →「Weekly report」→「Run workflow」。
+- 事業情報の要約は `context/business.md`（週次レポートのAI考察用）。正本は `state/business-state.md`。
