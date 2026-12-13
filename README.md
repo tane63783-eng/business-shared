@@ -16,6 +16,9 @@ ChatGPT・Claude・MUSEが、同じ事業前提・実績・作業履歴を参照
 - `reports/`：日付付き分析、週次レビュー、意思決定記録
 - `content/`：コンテンツの企画・下書き・公開状況
 
+- `coordination/ai-roundtable.md`：AI経営会議ルール
+- `coordination/architecture.md`：AIチーム統合アーキテクチャ
+
 ## 共通ルール
 1. 作業開始前に上記の順で最新ファイルを読む。過去の会話やAIの記憶だけで判断しない。
 2. 数値は実測値のみ。取得できない値は空欄または「未取得」とし、推定で埋めない。
