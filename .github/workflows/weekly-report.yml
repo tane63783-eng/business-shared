@@ -1,0 +1,44 @@
+name: Weekly report
+
+on:
+  schedule:
+    - cron: "0 22 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build report
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python scripts/weekly_report.py
+
+      - name: Save report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports data/history
+          git diff --cached --quiet || (git commit -m "chore: weekly report" && git push)
+
+      - name: Notify by Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create weekly-report --color 0E8A16 --force || true
+          gh issue create --title "週次レポート $(TZ=Asia/Tokyo date +%F)" --body-file reports/latest.md --label weekly-report
